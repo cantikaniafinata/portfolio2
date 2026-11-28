@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portofolio Cantikania Finata — SMKN 1 Nglipar, Teknik Komputer dan Jaringan (TKJ) & Creative Works." />
+  <title>Portfolio — Cantikania Finata | TKJ & Creative</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP + ScrollTrigger (animasi kartu, intro, scroll reveal) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Lenis (smooth scroll) -->
+  <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
+  <!-- Motion (micro-interaction: modal, tombol, badge) -->
+  <script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            cobalt: { 950: '#020817', 900: '#051436', 800: '#061D4A', 700: '#0B3A82', 600: '#1D6FF2' }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #020817;
+      background-image:
+        radial-gradient(circle at 22% 14%, rgba(29, 111, 242, 0.42) 0%, transparent 44%),
+        radial-gradient(circle at 80% 18%, rgba(59, 130, 246, 0.25) 0%, transparent 42%),
+        radial-gradient(circle at 50% 58%, rgba(11, 58, 130, 0.50) 0%, transparent 56%),
+        radial-gradient(circle at 75% 82%, rgba(29, 111, 242, 0.28) 0%, transparent 45%),
+        linear-gradient(180deg, #020817 0%, #061D4A 48%, #02091C 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .hero-serif-title {
+      background: linear-gradient(92deg, #1D6FF2 0%, #60A5FA 34%, #DBEAFE 68%, #FFFFFF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 10px 40px rgba(29, 111, 242, 0.28);
+    }
+
+    .glow-follow-btn {
+      background: linear-gradient(135deg, #0c2b6b 0%, #1D6FF2 60%, #3B82F6 100%);
+      border: 1px solid rgba(147, 197, 253, 0.7);
+      box-shadow: 0 0 28px rgba(29, 111, 242, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glow-follow-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 38px rgba(59, 130, 246, 0.9), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    .showcase-shell {
+      background: linear-gradient(165deg, rgba(10, 42, 102, 0.58) 0%, rgba(4, 18, 52, 0.78) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(125, 185, 255, 0.25);
+      box-shadow: 0 28px 70px rgba(2, 8, 23, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .oval-tag-pill {
+      background: linear-gradient(180deg, rgba(10, 40, 96, 0.68) 0%, rgba(5, 21, 58, 0.86) 100%);
+      border: 1px solid rgba(125, 185, 255, 0.26);
+      transition: all 0.22s ease;
+    }
+    .oval-tag-pill:hover {
+      background: linear-gradient(180deg, rgba(29, 111, 242, 0.45) 0%, rgba(11, 58, 130, 0.85) 100%);
+      border-color: rgba(147, 197, 253, 0.75);
+      box-shadow: 0 0 18px rgba(29, 111, 242, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .light-flare {
+      width: 6px; height: 6px; border-radius: 9999px; background: #ffffff;
+      box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.9), 0 0 28px 9px rgba(59, 130, 246, 0.75);
+    }
+
+    .profile-blend-mask {
+      -webkit-mask-image: radial-gradient(ellipse 78% 82% at 52% 44%, #000 58%, transparent 98%);
+      mask-image: radial-gradient(ellipse 78% 82% at 52% 44%, #000 58%, transparent 98%);
+    }
+
+    .checkerboard-strip {
+      height: 18px; width: 100%; background-color: #020817;
+      background-image:
+        linear-gradient(45deg, #f1f5f9 25%, transparent 25%),
+        linear-gradient(-45deg, #f1f5f9 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f1f5f9 75%),
+        linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+      opacity: 0.92;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ===== SLIDER COVERFLOW: tengah maju, kiri-kanan mundur & memudar ===== */
+    .slider-track {
+      position: relative;
+      width: 100%;
+      overflow: visible;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
+    }
+
+    .slider-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 20px;
+      cursor: pointer;
+      background: linear-gradient(180deg, rgba(11, 58, 130, 0.65) 0%, rgba(3, 12, 34, 0.92) 100%);
+      border: 1px solid rgba(125, 185, 255, 0.28);
+      box-shadow: 0 14px 30px rgba(2, 6, 23, 0.6);
+      transition: filter 0.6s ease, border-color 0.3s ease, box-shadow 0.4s ease;
+      will-change: transform, opacity;
+    }
+    .slider-card:not(.is-active) { filter: brightness(0.7) saturate(0.9); }
+    .slider-card.is-active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.9), 0 0 42px 8px rgba(98, 180, 255, 0.55), 0 24px 50px rgba(2, 8, 23, 0.7);
+    }
+    .slider-card.is-match { border-color: rgba(147, 197, 253, 0.95); }
+    .slider-card.is-dim { filter: brightness(0.35) !important; }
+
+    .card-portrait { aspect-ratio: 3 / 4.1; }   /* dokumen & poster: kartu tegak */
+    .card-wide     { aspect-ratio: 16 / 11; }   /* video: kartu lebar */
+
+    .slider-arrow {
+      position: absolute; top: 50%; margin-top: -20px; z-index: 30;
+      width: 40px; height: 40px; border-radius: 9999px;
+      background: #1D6FF2; color: #fff;
+      border: 1px solid rgba(186, 220, 255, 0.6);
+      box-shadow: 0 0 20px rgba(29, 111, 242, 0.85);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+    .slider-arrow:hover { background: #38bdf8; box-shadow: 0 0 30px rgba(56, 189, 248, 0.95); }
+    .slider-arrow[disabled] { opacity: 0.25; pointer-events: none; box-shadow: none; }
+    .slider-arrow.hide { display: none; }
+    .slider-arrow.prev { left: -6px; }
+    .slider-arrow.next { right: -6px; }
+    @media (max-width: 639px) {
+      .slider-arrow { width: 34px; height: 34px; margin-top: -17px; }
+      .slider-arrow.prev { left: -4px; }
+      .slider-arrow.next { right: -4px; }
+    }
+
+    /* Lenis */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-stopped { overflow: hidden; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blue-500 selection:text-white">
+
+  <svg id="bg-arcs" class="pointer-events-none fixed inset-0 w-full h-full z-0 opacity-35" viewBox="0 0 1200 1400" fill="none" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <rect x="48" y="42" width="380" height="190" stroke="rgba(125,185,255,0.14)" stroke-width="1" />
+    <circle cx="1110" cy="240" r="165" stroke="rgba(125,185,255,0.16)" stroke-width="1" />
+    <circle cx="880" cy="140" r="260" stroke="rgba(125,185,255,0.08)" stroke-width="1" />
+    <path d="M 0 540 Q 600 470 1200 540" stroke="rgba(125,185,255,0.12)" stroke-width="1" />
+    <circle cx="140" cy="960" r="220" stroke="rgba(125,185,255,0.10)" stroke-width="1" />
+    <line x1="690" y1="60" x2="690" y2="390" stroke="rgba(125,185,255,0.10)" stroke-width="1" />
+  </svg>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-7 left-1/2 -translate-x-1/2 z-[70] hidden items-center gap-2.5 rounded-full bg-[#061D4A]/95 border border-sky-300/40 px-4 py-2 text-xs sm:text-sm text-white shadow-2xl backdrop-blur-md">
+    <span class="h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+    <span id="toast-msg">Tersalin!</span>
+  </div>
+
+  <div id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-10 pt-6 sm:pt-10 pb-14">
+
+    <!-- HERO HEADER -->
+    <header class="flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400/30 to-blue-700/60 border border-sky-300/35 flex items-center justify-center shadow-lg shadow-blue-600/25 group-hover:scale-105 transition">
+          <i data-lucide="network" class="w-5 h-5 text-sky-300"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm sm:text-base font-bold tracking-tight text-white">SMKN 1 Nglipar</div>
+          <p class="text-[11px] sm:text-xs text-sky-200/80">Teknik Komputer &amp; Jaringan</p>
+        </div>
+      </a>
+
+      <div class="relative">
+        <button onclick="openContactPanel()" class="glow-follow-btn rounded-full px-6 sm:px-8 py-2.5 text-xs sm:text-sm font-semibold text-white tracking-wide cursor-pointer">
+          Kontak
+        </button>
+        <svg class="pointer-events-none w-5 h-5 text-white drop-shadow-[0_2px_8px_rgba(29,111,242,0.9)] absolute -bottom-2 -right-1.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87c.45 0 .67-.53.35-.85L6.35 2.86a.5.5 0 0 0-.85.35Z" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero" class="relative mt-6 sm:mt-8">
+      <div class="grid grid-cols-12 items-center gap-2 sm:gap-4">
+        <div class="col-span-8 z-10 space-y-3 sm:space-y-4">
+          <div class="relative inline-block">
+            <span class="light-flare absolute top-3 left-2 sm:top-5 sm:left-3"></span>
+            <h1 class="font-serif text-[52px] sm:text-[84px] md:text-[96px] font-semibold leading-[0.94] tracking-tight hero-serif-title select-none">
+              Portfolio
+            </h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <span class="text-sm sm:text-xl font-semibold text-white tracking-tight">TKJ &amp; Creative</span>
+            <div class="inline-flex items-center rounded-md overflow-hidden shadow-[0_0_20px_rgba(29,111,242,0.5)] border border-sky-300/45">
+              <span class="bg-[#1D6FF2] px-2.5 sm:px-3.5 py-1 text-xs sm:text-sm font-semibold text-white">Cantikania Finata</span>
+              <span class="bg-white px-2 py-1 text-[#051436] flex items-center justify-center">
+                <i data-lucide="user" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+              </span>
+            </div>
+          </div>
+
+          <div class="pt-1 flex items-center gap-2 max-w-xs sm:max-w-sm">
+            <div class="h-[1px] w-10 bg-white/30"></div>
+            <div class="h-1.5 w-28 sm:w-36 rounded-full bg-gradient-to-r from-[#1D6FF2] via-sky-400 to-blue-700 shadow-[0_0_12px_rgba(56,189,248,0.85)] border border-sky-200/40"></div>
+            <div class="h-[1px] flex-1 bg-white/20"></div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed max-w-lg pt-0.5">
+            Pelajar SMKN 1 Nglipar jurusan Teknik Komputer dan Jaringan yang belajar melalui praktik konfigurasi jaringan, administrasi server Linux, troubleshooting, serta eksplorasi visual.
+          </p>
+        </div>
+
+        <div class="col-span-4 relative flex justify-end items-end">
+          <div class="relative w-36 sm:w-60 md:w-64 aspect-[3/4] flex items-end justify-center">
+            <div class="pointer-events-none absolute inset-4 rounded-full bg-blue-500/25 blur-2xl"></div>
+
+            <div id="portrait-fallback" class="profile-blend-mask w-full h-full bg-gradient-to-b from-blue-400/20 via-blue-900/40 to-transparent flex flex-col items-center justify-center text-center pb-6">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-blue-500/20 border border-sky-300/35 flex items-center justify-center mb-2 shadow-[0_0_25px_rgba(29,111,242,0.4)]">
+                <span class="font-serif text-2xl sm:text-3xl font-bold text-white">CF</span>
+              </div>
+              <span class="font-mono text-[10px] text-sky-200/80">SMKN 1 Nglipar</span>
+            </div>
+
+            <img id="portrait-img" src="images/profil.jpg" alt="Potret Cantikania Finata"
+              onload="document.getElementById('portrait-fallback').classList.add('hidden'); this.classList.remove('hidden');"
+              onerror="this.classList.add('hidden'); document.getElementById('portrait-fallback').classList.remove('hidden');"
+              class="hidden profile-blend-mask w-full h-full object-cover object-top select-none" />
+
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+              <input type="file" accept="image/*" onchange="handlePortraitUpload(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="mt-5 sm:mt-6 relative">
+        <div class="flex items-center rounded-full bg-[#030C24]/75 border border-sky-200/35 focus-within:border-sky-300 focus-within:shadow-[0_0_24px_rgba(56,189,248,0.3)] px-5 py-3 backdrop-blur-md transition">
+          <input id="search-input" type="text" oninput="handleSearch(this.value)"
+            placeholder="Cari jobsheet PDF, poster, atau video motion..."
+            class="w-full bg-transparent text-xs sm:text-sm text-white placeholder-slate-200/75 focus:outline-none pr-3" />
+          <button id="search-clear" onclick="clearSearch()" class="hidden text-[11px] font-mono text-sky-300 hover:text-white mr-2.5 px-2 py-0.5 rounded-full bg-white/10 cursor-pointer">Reset</button>
+          <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDER 1 — DOKUMEN (khusus PDF jobsheet / dokumentasi)
+    ========================================================== -->
+    <section id="sec-docs" class="mt-12 sm:mt-16 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="h-[1px] w-8 sm:w-14 bg-white/40"></div>
+          <h2 class="text-lg sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
+            <span>Dokumen Praktik</span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_12px_#ffffff]"></span>
+          </h2>
+        </div>
+        <span id="count-docs" class="font-mono text-[11px] sm:text-xs text-sky-200 bg-blue-500/15 border border-sky-300/25 px-3 py-1 rounded-full"></span>
+      </div>
+
+      <div class="showcase-shell rounded-[28px] p-4 sm:p-6 relative">
+        <div class="relative" data-slider>
+          <button class="slider-arrow prev" aria-label="Geser kiri" data-dir="-1"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+          <div id="track-docs" class="slider-track"></div>
+          <button class="slider-arrow next" aria-label="Geser kanan" data-dir="1"><i data-lucide="chevron-right" class="ic-next w-5 h-5"></i><i data-lucide="rotate-ccw" class="ic-restart hidden w-5 h-5"></i></button>
+        </div>
+      </div>
+
+      <p class="foot-note text-[11px] sm:text-xs text-sky-200/75 px-1">
+        Catatan: dokumen ini adalah dokumentasi praktik pembelajaran di SMKN 1 Nglipar (bukan klaim kerja profesional).
+      </p>
+    </section>
+
+    <!-- =========================================================
+         SLIDER 2 — POSTER (kartu lebar)
+    ========================================================== -->
+    <section id="sec-poster" class="mt-12 sm:mt-14 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="h-[1px] w-8 sm:w-14 bg-white/40"></div>
+          <h2 class="text-lg sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
+            <span>Poster</span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_12px_#ffffff]"></span>
+          </h2>
+        </div>
+        <span id="count-poster" class="font-mono text-[11px] sm:text-xs text-sky-200 bg-blue-500/15 border border-sky-300/25 px-3 py-1 rounded-full"></span>
+      </div>
+
+      <div class="showcase-shell rounded-[28px] p-4 sm:p-6 relative">
+        <div class="relative" data-slider>
+          <button class="slider-arrow prev" aria-label="Geser kiri" data-dir="-1"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+          <div id="track-poster" class="slider-track"></div>
+          <button class="slider-arrow next" aria-label="Geser kanan" data-dir="1"><i data-lucide="chevron-right" class="ic-next w-5 h-5"></i><i data-lucide="rotate-ccw" class="ic-restart hidden w-5 h-5"></i></button>
+        </div>
+      </div>
+
+      <p class="foot-note text-[11px] sm:text-xs text-sky-200/75 px-1">
+        Catatan: poster adalah proyek latihan mandiri; materi visual dapat berasal dari pihak ketiga dan bukan rilis official.
+      </p>
+    </section>
+
+    <!-- =========================================================
+         SLIDER 3 — VIDEO MOTION (kartu lebar)
+    ========================================================== -->
+    <section id="sec-video" class="mt-12 sm:mt-14 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="h-[1px] w-8 sm:w-14 bg-white/40"></div>
+          <h2 class="text-lg sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
+            <span>Video Motion</span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_12px_#ffffff]"></span>
+          </h2>
+        </div>
+        <span id="count-video" class="font-mono text-[11px] sm:text-xs text-sky-200 bg-blue-500/15 border border-sky-300/25 px-3 py-1 rounded-full"></span>
+      </div>
+
+      <div class="showcase-shell rounded-[28px] p-4 sm:p-6 relative">
+        <div class="relative" data-slider>
+          <button class="slider-arrow prev" aria-label="Geser kiri" data-dir="-1"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+          <div id="track-video" class="slider-track"></div>
+          <button class="slider-arrow next" aria-label="Geser kanan" data-dir="1"><i data-lucide="chevron-right" class="ic-next w-5 h-5"></i><i data-lucide="rotate-ccw" class="ic-restart hidden w-5 h-5"></i></button>
+        </div>
+      </div>
+
+      <p class="foot-note text-[11px] sm:text-xs text-sky-200/75 px-1">
+        Catatan: editing dilakukan mandiri untuk keperluan portofolio latihan menggunakan Alight Motion.
+      </p>
+    </section>
+
+    <!-- =========================================================
+         SKILLS & ARSIP (pil)
+    ========================================================== -->
+    <section id="skills-arsip" class="mt-12 sm:mt-16 space-y-5">
+      <div class="flex items-center justify-end gap-3">
+        <span class="h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_12px_#ffffff]"></span>
+        <h2 class="text-lg sm:text-2xl font-bold tracking-tight text-white">Skills &amp; Arsip</h2>
+        <div class="h-[1px] w-10 sm:w-20 bg-white/40"></div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-0.5 sm:flex-wrap sm:justify-center">
+          <button onclick="scrollToSection('sec-docs')" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">TCP/IP &amp; Subnetting</button>
+          <button onclick="openTkjModal(0)" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">MikroTik Winbox</button>
+          <button onclick="openTkjModal(1)" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">Debian 9 Server</button>
+          <button onclick="openTkjModal(1)" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">VirtualBox VM</button>
+          <button onclick="openTkjModal(0)" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">Topologi LAN</button>
+        </div>
+
+        <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-0.5 sm:flex-wrap sm:justify-center">
+          <button onclick="copyText('cantikania457@gmail.com', 'Email cantikania457@gmail.com tersalin!')" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-white cursor-pointer inline-flex items-center gap-1.5">
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-sky-300"></i><span>cantikania457@gmail.com</span>
+          </button>
+          <a href="https://github.com/cantikania-99" target="_blank" rel="noopener" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 inline-flex items-center gap-1.5">
+            <i data-lucide="github" class="w-3.5 h-3.5 text-sky-300"></i><span>github.com/cantikania-99</span>
+          </a>
+          <a href="https://www.instagram.com/_wwx.kaa?lqvp=MThtOHBpZjhjbzdrYg==" target="_blank" rel="noopener" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 inline-flex items-center gap-1.5">
+            <i data-lucide="instagram" class="w-3.5 h-3.5 text-sky-300"></i><span>ig: @_wwx.kaa</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="relative z-10 mt-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-10 pb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-sky-200/70">
+      <span>© 2026 Cantikania Finata · SMKN 1 Nglipar (TKJ)</span>
+      <span>Terbuka untuk PKL, kolaborasi belajar &amp; peluang pemula IT</span>
+    </div>
+    <div class="checkerboard-strip" aria-hidden="true"></div>
+  </footer>
+
+  <!-- MODAL: DETAIL PRAKTIK TKJ -->
+  <div id="tkj-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="showcase-shell rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 relative">
+      <button onclick="closeModal('tkj-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="space-y-4">
+        <span id="tkj-modal-eyebrow" class="inline-block rounded-full bg-blue-500/20 border border-sky-300/35 px-3 py-1 text-xs font-mono text-sky-200">Praktik TKJ</span>
+        <h3 id="tkj-modal-title" class="text-xl sm:text-2xl font-bold text-white pr-8"></h3>
+
+        <div id="tkj-modal-img-wrap" class="hidden rounded-2xl overflow-hidden border border-sky-300/25 bg-[#020817]">
+          <img id="tkj-modal-img" src="" alt="" class="w-full max-h-56 object-cover" />
+        </div>
+
+        <p id="tkj-modal-summary" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-[#030C24]/80 border border-white/10 p-4">
+            <h4 class="font-mono text-[11px] uppercase text-sky-300 mb-1">Tujuan Praktik</h4>
+            <p id="tkj-modal-goal" class="text-xs text-slate-200 leading-relaxed"></p>
+          </div>
+          <div class="rounded-2xl bg-[#030C24]/80 border border-white/10 p-4">
+            <h4 class="font-mono text-[11px] uppercase text-emerald-300 mb-1">Hasil Pengujian</h4>
+            <p id="tkj-modal-result" class="text-xs text-slate-200 leading-relaxed"></p>
+          </div>
+          <div class="rounded-2xl bg-[#030C24]/80 border border-white/10 p-4">
+            <h4 class="font-mono text-[11px] uppercase text-blue-300 mb-1">Konfigurasi Inti</h4>
+            <p id="tkj-modal-config" class="text-xs text-slate-200 leading-relaxed"></p>
+          </div>
+          <div class="rounded-2xl bg-[#030C24]/80 border border-white/10 p-4">
+            <h4 class="font-mono text-[11px] uppercase text-slate-400 mb-1">Perangkat &amp; Lingkungan</h4>
+            <p id="tkj-modal-env" class="text-xs text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div id="tkj-modal-pdfs" class="flex flex-wrap items-center gap-2 pt-1"></div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs">
+          <button onclick="stepTkjModal(-1)" class="text-slate-300 hover:text-white inline-flex items-center gap-1 cursor-pointer">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Sebelumnya
+          </button>
+          <button onclick="stepTkjModal(1)" class="text-sky-300 hover:text-white inline-flex items-center gap-1 font-medium cursor-pointer">
+            Berikutnya <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PDF VIEWER -->
+  <div id="pdf-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="showcase-shell rounded-3xl max-w-4xl w-full p-5 sm:p-6 relative flex flex-col gap-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-text" class="w-5 h-5 text-sky-300"></i>
+          <h3 id="pdf-modal-title" class="text-base sm:text-lg font-bold text-white">Dokumentasi</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="pdf-external-link" href="#" target="_blank" rel="noopener" class="glow-follow-btn rounded-full px-4 py-1.5 text-xs font-semibold text-white">Buka / Unduh PDF ↗</a>
+          <button onclick="closePdfModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div class="rounded-2xl overflow-hidden bg-white border border-white/20">
+        <iframe id="pdf-iframe" src="" class="w-full h-[65vh] border-0" title="Pratinjau PDF"></iframe>
+      </div>
+      <p class="text-[11px] text-slate-300">
+        Jika pratinjau PDF tidak tampil langsung di browser HP, klik tombol <strong class="text-white">Buka / Unduh PDF ↗</strong> di atas.
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL: VIDEO PLAYER -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="showcase-shell rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 relative">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span class="font-mono text-xs text-sky-300">Video Motion / 01</span>
+          <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5">Lyric Video — Takkan Terganti by Marcell</h3>
+        </div>
+        <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden bg-black border border-sky-300/25">
+        <video id="video-player" controls playsinline preload="metadata" poster="images/thumbnail-1.png" class="w-full max-h-[360px] aspect-video object-contain">
+          <source src="videos/takkan-terganti.mp4" type="video/mp4" />
+          Browser kamu tidak mendukung pemutaran video.
+        </video>
+      </div>
+
+      <div class="mt-4 rounded-2xl bg-[#030C24]/80 border border-white/10 p-4 space-y-3 text-xs sm:text-sm">
+        <p class="text-slate-200 leading-relaxed">
+          Eksperimen video editing yang menggabungkan tipografi, komposisi visual, transisi, dan permainan warna menggunakan <strong class="text-white">Alight Motion</strong>.
+        </p>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <a href="https://alightcreative.com/am/share/u/yw94kySspcXbiU7cve0H2vGchNn1/p/4cii7So3jS-6a9c054428c6748d" target="_blank" rel="noopener" class="glow-follow-btn rounded-full px-5 py-2 text-xs font-semibold text-white inline-flex items-center gap-1.5">
+            <span>Buka Preset Alight Motion</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Note: Editing dilakukan secara mandiri untuk keperluan portofolio latihan. Materi visual dan audio dapat berasal dari pihak ketiga dan tidak dimaksudkan mengklaim hak cipta.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GALERI POSTER -->
+  <div id="poster-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="showcase-shell rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 relative flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="poster-counter" class="font-mono text-xs text-sky-200 bg-[#030C24] border border-sky-300/30 px-2.5 py-1 rounded-md shrink-0">01 / 06</span>
+          <h3 id="poster-title" class="text-base sm:text-xl font-bold text-white truncate">Poster</h3>
+        </div>
+        <button onclick="closeModal('poster-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="relative flex items-center justify-between gap-2 sm:gap-4 bg-[#030C24]/90 border border-white/10 rounded-2xl p-3 min-h-[260px]">
+        <button onclick="stepPoster(-1)" aria-label="Poster sebelumnya" class="w-9 h-9 rounded-full bg-[#1D6FF2] hover:bg-sky-400 text-white flex items-center justify-center shrink-0 cursor-pointer">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <div class="flex-1 flex items-center justify-center overflow-hidden">
+          <img id="poster-active-img" src="" alt="" class="max-h-[48vh] w-auto object-contain rounded-xl" />
+          <div id="poster-active-fallback" class="hidden text-center py-10">
+            <i data-lucide="image" class="w-9 h-9 text-sky-400/70 mx-auto mb-2"></i>
+            <p id="poster-fallback-path" class="font-mono text-xs text-sky-300"></p>
+            <p class="text-xs text-slate-400 mt-1">Slot gambar siap diisi di folder repository</p>
+          </div>
+        </div>
+        <button onclick="stepPoster(1)" aria-label="Poster berikutnya" class="w-9 h-9 rounded-full bg-[#1D6FF2] hover:bg-sky-400 text-white flex items-center justify-center shrink-0 cursor-pointer">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="poster-thumbs" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5"></div>
+
+      <p class="text-[11px] text-slate-400 leading-relaxed">
+        Note: Editing dilakukan secara mandiri untuk keperluan portofolio latihan. Materi visual dapat berasal dari pihak ketiga dan bukan rilis official.
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL: KONTAK -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="showcase-shell rounded-3xl max-w-md w-full p-6 relative space-y-4">
+      <button onclick="closeModal('contact-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div>
+        <span class="font-mono text-xs text-sky-300">Cantikania Finata · SMKN 1 Nglipar</span>
+        <h3 class="text-xl font-bold text-white mt-1">Mari Terhubung</h3>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Untuk peluang PKL, kolaborasi belajar, atau pekerjaan pemula di bidang IT.</p>
+      </div>
+      <div class="space-y-2.5 pt-1">
+        <div class="flex items-center justify-between gap-2 rounded-2xl bg-[#030C24]/85 border border-sky-300/25 px-4 py-3">
+          <a href="mailto:cantikania457@gmail.com" class="text-xs sm:text-sm font-medium text-white hover:text-sky-300 truncate">cantikania457@gmail.com</a>
+          <button onclick="copyText('cantikania457@gmail.com', 'Email cantikania457@gmail.com tersalin!')" class="rounded-full bg-[#1D6FF2] hover:bg-sky-400 px-3 py-1 text-xs font-semibold text-white shrink-0 cursor-pointer">Salin</button>
+        </div>
+        <a href="https://github.com/cantikania-99" target="_blank" rel="noopener" class="flex items-center justify-between rounded-2xl bg-[#030C24]/85 hover:bg-blue-950/80 border border-white/15 px-4 py-3 text-xs sm:text-sm text-slate-100 transition">
+          <span class="inline-flex items-center gap-2.5"><i data-lucide="github" class="w-4 h-4 text-sky-300"></i> github.com/cantikania-99</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-sky-300"></i>
+        </a>
+        <a href="https://www.instagram.com/_wwx.kaa?lqvp=MThtOHBpZjhjbzdrYg==" target="_blank" rel="noopener" class="flex items-center justify-between rounded-2xl bg-[#030C24]/85 hover:bg-blue-950/80 border border-white/15 px-4 py-3 text-xs sm:text-sm text-slate-100 transition">
+          <span class="inline-flex items-center gap-2.5"><i data-lucide="instagram" class="w-4 h-4 text-sky-300"></i> instagram.com/_wwx.kaa</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-sky-300"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================
+       DATA
+    ===================================================== */
+
+    // Detail praktik (dipakai modal "Detail"); urutan tetap
+    const TKJ_ITEMS = [
+      {
+        index: 0, title: 'MikroTik & Winbox', image: 'images/mikrotik.jpg',
+        eyebrow: '01 · Jaringan · Praktik Sekolah',
+        summary: 'Mempelajari pengaturan dasar router MikroTik melalui Winbox serta memahami hubungan antarmuka WAN/LAN dan distribusi alamat IP ke perangkat klien.',
+        goal: 'Mengenali alur koneksi jaringan lokal melalui router MikroTik dan memastikan klien mendapatkan konfigurasi jaringan yang sesuai.',
+        config: 'Akses router via Winbox (MAC/IP), penamaan interface, pengaturan IP Address LAN, gateway, DNS, serta NAT/masquerade dasar.',
+        result: 'Perangkat klien terhubung ke router dalam satu segmen LAN dan dapat melakukan uji konektivitas (ping) ke gateway.',
+        env: 'MikroTik RouterBoard · Winbox · Kabel UTP LAN · PC Client',
+        pdfs: []
+      },
+      {
+        index: 1, title: 'Debian 9 Server', image: 'images/debian.png',
+        eyebrow: '02 · Server · Praktik Mandiri',
+        summary: 'Menyiapkan mesin virtual Debian 9 untuk mempelajari sistem operasi server berbasis teks (CLI), struktur direktori, manajemen paket, dan pengaturan jaringan virtual.',
+        goal: 'Membangun lingkungan praktik server Linux yang stabil dan aman digunakan untuk simulasi berbagai layanan jaringan.',
+        config: 'Pembuatan VM VirtualBox, partisi disk dasar, instalasi base system Debian 9.13.0, serta pengaturan adapter jaringan (NAT / Host-Only / Bridge).',
+        result: 'Mesin virtual Debian berjalan normal, siap login melalui CLI, dan dapat berkomunikasi dengan host maupun klien virtual.',
+        env: 'Debian 9.13.0 · Oracle VirtualBox · Linux CLI',
+        pdfs: [{ title: 'Instalasi Debian 9.13.0', file: 'documents/instalasi-debian9.pdf' }]
+      },
+      {
+        index: 2, title: 'FTP & File Sharing', image: 'images/ftp.png',
+        eyebrow: '03 · File Sharing · Praktik',
+        summary: 'Mempelajari pembuatan folder berbagi di Debian (FTP & Samba) dan menguji akses unggah/unduh berkas dari komputer klien Windows melalui jaringan lokal.',
+        goal: 'Menyediakan akses transfer file antara server Linux dan komputer klien Windows dalam satu jaringan lokal.',
+        config: 'Instalasi paket FTP server di Debian, pengaturan direktori berbagi, hak akses user/anonymous, serta restart layanan.',
+        result: 'Klien Windows berhasil terhubung ke server FTP lewat jaringan lokal untuk membaca dan mentransfer file uji.',
+        env: 'Debian Server · Layanan FTP / Samba · Windows Client',
+        pdfs: [{ title: 'Jobsheet FTP', file: 'documents/jobsheet-ftp.pdf' }]
+      },
+      {
+        index: 3, title: 'DNS, SSH & DHCP', image: 'images/ssh.png',
+        eyebrow: '04 · Layanan Jaringan · Materi Praktik',
+        summary: 'Mempelajari fungsi layanan inti jaringan (remote access SSH, pembagian IP otomatis DHCP, serta resolusi domain Bind9 DNS) beserta catatan troubleshooting-nya.',
+        goal: 'Memahami tahapan konfigurasi layanan jaringan di Debian Server serta cara memeriksa kendala koneksi layanan.',
+        config: 'Pengaturan IP statis server, aktivasi service SSH, konfigurasi range DHCP, dan pemetaan zona domain pada DNS.',
+        result: 'Layanan berhasil diuji menggunakan perintah klien (ssh, nslookup/dig, ping domain) dan terdokumentasi dalam jobsheet.',
+        env: 'Debian 9 · SSH · DHCP · DNS (Bind9)',
+        pdfs: [
+          { title: 'Jobsheet DNS', file: 'documents/jobsheet-dns.pdf' },
+          { title: 'Jobsheet SSH', file: 'documents/jobsheet-ssh.pdf' },
+          { title: 'Troubleshooting DNS', file: 'documents/troubleshooting-dns.pdf' }
+        ]
+      }
+    ];
+
+    // Slider 1 — hanya dokumen PDF
+    const DOC_ITEMS = [
+      { tag: 'PDF 01', sub: 'Server · VirtualBox', title: 'Instalasi Debian 9.13.0', caption: 'Langkah instalasi server Linux CLI di VM', file: 'documents/instalasi-debian9.pdf', image: 'images/debian.png', icon: 'server', detail: 1 },
+      { tag: 'PDF 02', sub: 'Jobsheet', title: 'Jobsheet DNS', caption: 'Konfigurasi Bind9 DNS dan pemetaan zona domain', file: 'documents/jobsheet-dns.pdf', image: '', icon: 'globe', detail: 3 },
+      { tag: 'PDF 03', sub: 'Jobsheet', title: 'Jobsheet SSH', caption: 'Remote access server melalui layanan SSH', file: 'documents/jobsheet-ssh.pdf', image: 'images/ssh.png', icon: 'terminal', detail: 3 },
+      { tag: 'PDF 04', sub: 'Troubleshooting', title: 'Troubleshooting DNS', caption: 'Catatan memeriksa kendala resolusi domain', file: 'documents/troubleshooting-dns.pdf', image: '', icon: 'wrench', detail: 3 },
+      { tag: 'PDF 05', sub: 'Jobsheet', title: 'Jobsheet FTP', caption: 'Layanan berbagi file FTP ke klien Windows', file: 'documents/jobsheet-ftp.pdf', image: 'images/ftp.png', icon: 'folder-sync', detail: 2 }
+    ];
+
+    // Slider 2 — poster (6)
+    const POSTER_GALLERY = [
+      { title: 'Arli: Smoke of Partings', caption: 'Eksplorasi komposisi & tipografi', src: 'poster/poster-1.png' },
+      { title: 'Yao: Chilong Sword', caption: 'Pencahayaan & hierarki visual', src: 'poster/poster-2.png' },
+      { title: 'Kong Ming: Shanghai Flawless', caption: 'Poster latihan karakter', src: 'poster/poster-3.png' },
+      { title: 'Shi: Youlong Qingying', caption: 'Poster latihan karakter', src: 'poster/poster-4.png' },
+      { title: 'Poster 05', caption: 'Poster latihan', src: 'poster/poster-5.png' },
+      { title: 'Poster 06', caption: 'Poster latihan', src: 'poster/poster-6.png' }
+    ];
+
+    // Slider 3 — video motion
+    const VIDEO_ITEMS = [
+      { kind: 'video', tag: 'Video 01', sub: 'Alight Motion', title: 'Lyric Video — Takkan Terganti', caption: 'Tipografi, transisi & color grading', image: 'images/thumbnail-1.png' }
+    ];
+
+    let activeTkjIdx = 0;
+    let activePosterIdx = 0;
+
+    /* =====================================================
+       RENDER KARTU
+    ===================================================== */
+    function esc(s) { return String(s).replace(/"/g, '&quot;'); }
+
+    // Gambar latar kartu dengan fallback ikon jika file belum ada
+    function cardBackdrop(image, icon, alt, pos) {
+      const img = image ? `
+        <img src="${esc(image)}" alt="${esc(alt)}" loading="lazy"
+          onload="this.previousElementSibling.classList.add('hidden'); this.classList.remove('hidden');"
+          onerror="this.classList.add('hidden'); this.previousElementSibling.classList.remove('hidden');"
+          class="hidden absolute inset-0 w-full h-full object-cover ${pos || 'object-center'} group-hover:scale-105 transition duration-500" />` : '';
+      return `
+        <div class="absolute inset-0 bg-gradient-to-b from-blue-600/25 via-[#061D4A] to-[#020817] flex flex-col items-center justify-center p-3 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-blue-500/20 border border-sky-300/30 flex items-center justify-center text-sky-300 mb-2 group-hover:scale-110 transition">
+            <i data-lucide="${icon}" class="w-6 h-6"></i>
+          </div>
+          <span class="font-mono text-[10px] text-sky-200/75 break-all px-1">${image ? esc(image) : ''}</span>
+        </div>${img}
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#020817] via-[#041336]/45 to-transparent"></div>`;
+    }
+
+    function cardTop(tag, iconName) {
+      return `
+        <div class="relative z-10 p-3 flex items-center justify-between gap-1">
+          <span class="rounded-full bg-[#030C24]/85 border border-sky-300/30 px-2.5 py-0.5 text-[10px] font-mono text-sky-200">${tag}</span>
+          <span class="w-7 h-7 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center text-white group-hover:bg-[#1D6FF2] transition">
+            <i data-lucide="${iconName}" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>`;
+    }
+
+    function renderDocs() {
+      const track = document.getElementById('track-docs');
+      track.innerHTML = DOC_ITEMS.map((d, i) => `
+        <article class="slider-card card-portrait group flex flex-col justify-between"
+          data-search="${esc(d.title + ' ' + d.caption + ' ' + d.sub + ' pdf dokumen jobsheet')}"
+          data-action="pdf" data-i="${i}">
+          ${cardBackdrop(d.image, d.icon, d.title)}
+          ${cardTop(d.tag, 'arrow-up-right')}
+          <div class="relative z-10 p-4 space-y-1.5">
+            <p class="font-mono text-[10px] text-sky-300">${d.sub}</p>
+            <h3 class="font-bold text-sm sm:text-base text-white leading-snug line-clamp-2">${d.title}</h3>
+            <p class="text-[11px] sm:text-xs text-slate-300/85 line-clamp-2 leading-snug">${d.caption}</p>
+            <div class="flex items-center justify-between pt-2">
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-white"><i data-lucide="file-text" class="w-3.5 h-3.5 text-sky-300"></i> Buka PDF</span>
+              <button data-action="detail" data-i="${i}" class="text-[11px] text-sky-300 hover:text-white underline-offset-2 hover:underline cursor-pointer">Detail praktik</button>
+            </div>
+          </div>
+        </article>`).join('');
+      document.getElementById('count-docs').textContent = `${DOC_ITEMS.length} dokumen`;
+    }
+
+    function renderPosters() {
+      const track = document.getElementById('track-poster');
+      track.innerHTML = POSTER_GALLERY.map((p, i) => `
+        <article class="slider-card card-portrait group flex flex-col justify-between"
+          data-search="${esc(p.title + ' ' + p.caption + ' poster visual design')}"
+          data-action="poster" data-i="${i}">
+          ${cardBackdrop(p.src, 'image', p.title, 'object-top')}
+          ${cardTop('Poster 0' + (i + 1), 'maximize-2')}
+          <div class="relative z-10 p-4 space-y-1">
+            <h3 class="font-bold text-sm sm:text-base text-white leading-snug line-clamp-2">${p.title}</h3>
+            <p class="text-[11px] sm:text-xs text-slate-300/85 line-clamp-2 leading-snug">${p.caption}</p>
+          </div>
+        </article>`).join('');
+      document.getElementById('count-poster').textContent = `${POSTER_GALLERY.length} poster`;
+    }
+
+    function renderVideos() {
+      const track = document.getElementById('track-video');
+      track.innerHTML = VIDEO_ITEMS.map((v, i) => {
+        if (v.kind === 'empty') {
+          return `
+            <article class="slider-card card-wide is-empty group flex flex-col items-center justify-center text-center p-4"
+              data-search="${esc(v.title + ' ' + v.caption)}">
+              <div class="w-12 h-12 rounded-full border border-dashed border-sky-300/50 flex items-center justify-center text-sky-300/70 mb-2">
+                <i data-lucide="plus" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-semibold text-sm text-slate-200">${v.title}</h3>
+              <p class="text-[11px] text-slate-400 mt-1">${v.caption}</p>
+            </article>`;
+        }
+        const icon = v.kind === 'video' ? 'play' : 'external-link';
+        return `
+          <article class="slider-card card-wide group flex flex-col justify-between"
+            data-search="${esc(v.title + ' ' + v.caption + ' ' + v.sub + ' video motion alight takkan terganti marcell')}"
+            data-action="video-${v.kind}" data-i="${i}">
+            ${cardBackdrop(v.image, 'clapperboard', v.title)}
+            ${cardTop(v.tag, 'arrow-up-right')}
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <span class="w-14 h-14 rounded-full bg-white/90 text-[#051436] flex items-center justify-center shadow-[0_0_28px_rgba(255,255,255,0.5)] group-hover:scale-110 transition">
+                <i data-lucide="${icon}" class="w-6 h-6"></i>
+              </span>
+            </div>
+            <div class="relative z-10 p-4 space-y-1">
+              <p class="font-mono text-[10px] text-sky-300">${v.sub}</p>
+              <h3 class="font-bold text-sm sm:text-base text-white leading-snug line-clamp-1">${v.title}</h3>
+              <p class="text-[11px] sm:text-xs text-slate-300/85 line-clamp-1">${v.caption}</p>
+            </div>
+          </article>`;
+      }).join('');
+      const real = VIDEO_ITEMS.filter(v => v.kind !== 'empty').length;
+      document.getElementById('count-video').textContent = `${real} video`;
+    }
+
+    /* =====================================================
+       SLIDER (panah kiri / kanan)
+    ===================================================== */
+    function initSlider(root) {
+      const track = root.querySelector('.slider-track');
+      const prev = root.querySelector('.slider-arrow.prev');
+      const next = root.querySelector('.slider-arrow.next');
+      const hasG = typeof gsap !== 'undefined';
+      let active = 0;
+      let firstRun = true;
+
+      function layout(dur) {
+        const cards = Array.from(track.querySelectorAll('.slider-card'));
+        const n = cards.length;
+        if (!n) return;
+        const W = track.clientWidth;
+        if (!W) return;
+
+        const wide = cards[0].classList.contains('card-wide');
+        const ratio = wide ? 11 / 16 : 4.1 / 3;
+        let cw = wide ? Math.min(W * 0.56, 460) : Math.min(W * 0.30, 300);
+        if (W < 640) cw = wide ? W * 0.72 : W * 0.5;
+        track.style.height = Math.round(cw * ratio + 60) + 'px';
+        const step = cw;
+
+        cards.forEach((c, i) => {
+          const d = i - active;               // tidak berputar: kartu di ujung tidak pindah sisi
+          const ad = Math.abs(d);
+          const sign = d < 0 ? -1 : 1;
+          const scale = ad === 0 ? 1 : ad === 1 ? 0.82 : 0.66;
+          const x = ad === 0 ? 0 : sign * (step + (ad - 1) * step * 0.55);
+          const opacity = ad <= 1 ? 1 : 0;
+
+          c.style.width = cw + 'px';
+          c.style.zIndex = 10 - ad;
+          c.style.pointerEvents = ad <= 1 ? 'auto' : 'none';
+          c.classList.toggle('is-active', d === 0);
+
+          if (hasG) {
+            if (firstRun || dur === 0) {
+              gsap.set(c, { xPercent: -50, yPercent: -50, transformPerspective: 900, x, scale, opacity, rotationX: 0, rotationY: 0 });
+            } else {
+              gsap.to(c, { x, scale, opacity, rotationX: 0, rotationY: 0, duration: dur || 0.75, ease: 'power3.out', overwrite: 'auto' });
+            }
+          } else {
+            c.style.transition = 'transform .6s ease, opacity .6s ease, filter .6s ease';
+            c.style.transform = `translate(-50%, -50%) translateX(${x}px) scale(${scale})`;
+            c.style.opacity = opacity;
+          }
+        });
+        firstRun = false;
+
+        // Status panah: di kartu terakhir, panah kanan berubah jadi "ulang ke awal"
+        const atEnd = n > 1 && active >= n - 1;
+        prev.classList.toggle('hide', n < 2);
+        next.classList.toggle('hide', n < 2);
+        prev.disabled = active <= 0;
+        const icNext = next.querySelector('.ic-next');
+        const icRestart = next.querySelector('.ic-restart');
+        if (icNext) icNext.classList.toggle('hidden', atEnd);
+        if (icRestart) icRestart.classList.toggle('hidden', !atEnd);
+        next.setAttribute('aria-label', atEnd ? 'Kembali ke awal' : 'Geser kanan');
+        next.title = atEnd ? 'Kembali ke nomor 1' : '';
+      }
+
+      function go(i) {
+        const n = track.querySelectorAll('.slider-card').length;
+        if (!n) return;
+        const target = Math.max(0, Math.min(n - 1, i));   // mentok, tidak muter
+        const jump = Math.abs(target - active);
+        active = target;
+        layout(Math.min(0.65 + jump * 0.08, 1.1));
+      }
+
+      function press(btn) {
+        if (window.Motion && Motion.animate) Motion.animate(btn, { scale: [1, 0.85, 1] }, { duration: 0.3 });
+      }
+
+      track._slider = { go, get active() { return active; } };
+
+      prev.addEventListener('click', () => { press(prev); go(active - 1); });
+      next.addEventListener('click', () => {
+        press(next);
+        const n = track.querySelectorAll('.slider-card').length;
+        go(active >= n - 1 ? 0 : active + 1);             // mentok lalu klik lagi -> kembali ke no. 1
+      });
+
+      // Geser dengan jari / mouse (tidak memutar; berhenti di ujung)
+      let startX = null;
+      track.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+      track.addEventListener('pointerup', (e) => {
+        if (startX === null) return;
+        const dx = e.clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 45) go(active + (dx < 0 ? 1 : -1));
+      });
+      track.addEventListener('pointerleave', () => { startX = null; });
+
+      // Efek miring 3D halus pada kartu tengah (mouse saja)
+      if (hasG) {
+        track.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const c = track.querySelector('.slider-card.is-active');
+          if (!c) return;
+          const r = c.getBoundingClientRect();
+          const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / r.width));
+          const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / r.height));
+          gsap.to(c, { rotationY: dx * 9, rotationX: -dy * 7, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
+        });
+        track.addEventListener('pointerleave', () => {
+          const c = track.querySelector('.slider-card.is-active');
+          if (c) gsap.to(c, { rotationX: 0, rotationY: 0, duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
+        });
+      }
+
+      if (window.ResizeObserver) new ResizeObserver(() => layout(0)).observe(track);
+      window.addEventListener('resize', () => layout(0));
+      window.addEventListener('load', () => layout(0));
+      layout();
+    }
+
+    /* =====================================================
+       EFEK: Lenis (smooth scroll) + GSAP (intro/scroll) + Motion
+    ===================================================== */
+    function initEffects() {
+      const hasG = typeof gsap !== 'undefined';
+      const hasST = hasG && typeof ScrollTrigger !== 'undefined';
+      const M = window.Motion;
+
+      // --- Lenis: smooth scroll ---
+      if (typeof Lenis !== 'undefined') {
+        const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, anchors: true });
+        window.__lenis = lenis;
+        if (hasG) {
+          gsap.ticker.add((t) => lenis.raf(t * 1000));
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+          requestAnimationFrame(raf);
+        }
+        if (hasST) lenis.on('scroll', ScrollTrigger.update);
+      }
+
+      // --- GSAP ---
+      if (hasG) {
+        if (hasST) gsap.registerPlugin(ScrollTrigger);
+        const clear = 'opacity,transform';
+
+        // Intro hero
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        tl.from('header > *', { y: -22, opacity: 0, duration: 0.7, stagger: 0.12, clearProps: clear })
+          .from('#hero .col-span-8 > *', { y: 40, opacity: 0, duration: 0.85, stagger: 0.12, clearProps: clear }, '-=0.4')
+          .from('#hero .col-span-4', { x: 60, opacity: 0, duration: 1, clearProps: clear }, '-=0.9')
+          .from('#hero > div:last-child', { y: 30, opacity: 0, duration: 0.7, clearProps: clear }, '-=0.5');
+
+        // Melayang halus
+        gsap.to('#hero .col-span-4 > div', { y: -10, duration: 3.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+        gsap.to('#hero .light-flare', { scale: 1.6, opacity: 0.55, duration: 1.6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+        if (hasST) {
+          // Parallax garis latar
+          gsap.to('#bg-arcs', { yPercent: -8, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+
+          // Reveal tiap section saat di-scroll
+          document.querySelectorAll('#sec-docs, #sec-poster, #sec-video, #skills-arsip').forEach((sec) => {
+            const st = { trigger: sec, start: 'top 82%', once: true };
+            gsap.from(sec.firstElementChild, { y: 28, opacity: 0, duration: 0.7, ease: 'power3.out', clearProps: clear, scrollTrigger: st });
+            const shell = sec.querySelector('.showcase-shell');
+            if (shell) {
+              gsap.from(shell, { y: 60, opacity: 0, scale: 0.96, duration: 0.9, ease: 'power3.out', clearProps: clear, scrollTrigger: st });
+              gsap.from(sec.querySelectorAll('.slider-card'), { y: 50, duration: 0.9, stagger: 0.1, delay: 0.15, ease: 'power3.out', scrollTrigger: st });
+            }
+          });
+          gsap.from('#skills-arsip .pill-item', {
+            y: 22, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'power3.out', clearProps: clear,
+            scrollTrigger: { trigger: '#skills-arsip', start: 'top 78%', once: true }
+          });
+          window.addEventListener('load', () => ScrollTrigger.refresh());
+        }
+      }
+
+      // --- Motion: badge jumlah & catatan muncul saat terlihat ---
+      if (M && M.animate && M.inView) {
+        const badges = document.querySelectorAll('[id^="count-"]');
+        const notes = document.querySelectorAll('.foot-note');
+        badges.forEach((b) => { b.style.opacity = 0; });
+        notes.forEach((n) => { n.style.opacity = 0; });
+        badges.forEach((b) => M.inView(b, () => {
+          M.animate(b, { opacity: [0, 1], scale: [0.7, 1] }, { type: 'spring', stiffness: 320, damping: 18, delay: 0.3 });
+        }));
+        notes.forEach((n) => M.inView(n, () => {
+          M.animate(n, { opacity: [0, 1], y: [10, 0] }, { duration: 0.6, delay: 0.2 });
+        }));
+      }
+    }
+
+    /* =====================================================
+       AKSI KLIK KARTU (delegasi)
+    ===================================================== */
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('.slider-card');
+      if (card && !card.classList.contains('is-active')) {
+        const track = card.closest('.slider-track');
+        if (track && track._slider) {
+          track._slider.go(Array.from(track.children).indexOf(card));
+          return;
+        }
+      }
+      const el = e.target.closest('[data-action]');
+      if (!el) return;
+      const i = Number(el.dataset.i);
+      switch (el.dataset.action) {
+        case 'detail':
+          e.stopPropagation();
+          openTkjModal(DOC_ITEMS[i].detail);
+          break;
+        case 'pdf':
+          openPdfModal(DOC_ITEMS[i].title, DOC_ITEMS[i].file);
+          break;
+        case 'poster':
+          openPosterGallery(i);
+          break;
+        case 'video-video':
+          openVideoModal();
+          break;
+        case 'video-link':
+          window.open(VIDEO_ITEMS[i].href, '_blank', 'noopener');
+          break;
+      }
+    });
+
+    /* =====================================================
+       SEARCH — menyorot kartu yang cocok & menggeser slider
+    ===================================================== */
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      document.getElementById('search-clear').classList.toggle('hidden', q.length === 0);
+
+      document.querySelectorAll('.slider-track').forEach(track => {
+        let first = null;
+        track.querySelectorAll('.slider-card').forEach(card => {
+          const text = (card.dataset.search || '').toLowerCase();
+          card.classList.remove('is-match', 'is-dim');
+          if (!q) return;
+          if (text.includes(q)) { card.classList.add('is-match'); if (!first) first = card; }
+          else card.classList.add('is-dim');
+        });
+        if (first && track._slider) track._slider.go(Array.from(track.children).indexOf(first));
+        else if (!q && track._slider) track._slider.go(0);
+      });
+
+      document.querySelectorAll('.pill-item').forEach(pill => {
+        const text = pill.textContent.toLowerCase();
+        pill.classList.remove('ring-2', 'ring-sky-300', 'opacity-35');
+        if (!q) return;
+        if (text.includes(q)) pill.classList.add('ring-2', 'ring-sky-300');
+        else pill.classList.add('opacity-35');
+      });
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      handleSearch('');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (window.__lenis) window.__lenis.scrollTo(el, { offset: -20, duration: 1.2 });
+      else el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* =====================================================
+       MODAL: DETAIL TKJ
+    ===================================================== */
+    function openTkjModal(idx) {
+      activeTkjIdx = idx;
+      const item = TKJ_ITEMS.find(x => x.index === idx) || TKJ_ITEMS[0];
+
+      document.getElementById('tkj-modal-eyebrow').textContent = item.eyebrow;
+      document.getElementById('tkj-modal-title').textContent = item.title;
+      document.getElementById('tkj-modal-summary').textContent = item.summary;
+      document.getElementById('tkj-modal-goal').textContent = item.goal;
+      document.getElementById('tkj-modal-config').textContent = item.config;
+      document.getElementById('tkj-modal-result').textContent = item.result;
+      document.getElementById('tkj-modal-env').textContent = item.env;
+
+      const imgWrap = document.getElementById('tkj-modal-img-wrap');
+      const imgEl = document.getElementById('tkj-modal-img');
+      imgWrap.classList.add('hidden');
+      imgEl.onload = () => imgWrap.classList.remove('hidden');
+      imgEl.onerror = () => imgWrap.classList.add('hidden');
+      imgEl.src = item.image;
+
+      const pdfWrap = document.getElementById('tkj-modal-pdfs');
+      if (item.pdfs && item.pdfs.length) {
+        pdfWrap.innerHTML = '';
+        item.pdfs.forEach(p => {
+          const b = document.createElement('button');
+          b.className = 'glow-follow-btn rounded-full px-4 py-1.5 text-xs font-semibold text-white inline-flex items-center gap-1.5 cursor-pointer';
+          b.innerHTML = '<i data-lucide="file-text" class="w-3.5 h-3.5"></i><span></span>';
+          b.querySelector('span').textContent = 'Buka ' + p.title + ' ↗';
+          b.addEventListener('click', () => openPdfModal(p.title, p.file));
+          pdfWrap.appendChild(b);
+        });
+      } else {
+        pdfWrap.innerHTML = '<span class="text-[11px] font-mono text-sky-300/80">Dokumentasi praktik lab sekolah (Winbox &amp; RouterBoard)</span>';
+      }
+
+      openModal('tkj-modal');
+      lucide.createIcons();
+    }
+
+    function stepTkjModal(delta) {
+      openTkjModal((activeTkjIdx + delta + TKJ_ITEMS.length) % TKJ_ITEMS.length);
+    }
+
+    /* =====================================================
+       MODAL: PDF
+    ===================================================== */
+    function openPdfModal(title, file) {
+      document.getElementById('pdf-modal-title').textContent = title;
+      document.getElementById('pdf-iframe').src = file;
+      document.getElementById('pdf-external-link').href = file;
+      openModal('pdf-modal');
+    }
+    function closePdfModal() {
+      document.getElementById('pdf-iframe').src = '';
+      closeModal('pdf-modal');
+    }
+
+    /* =====================================================
+       MODAL: VIDEO
+    ===================================================== */
+    function openVideoModal() { openModal('video-modal'); }
+    function closeVideoModal() {
+      const vid = document.getElementById('video-player');
+      if (vid) { vid.pause(); vid.currentTime = 0; }
+      closeModal('video-modal');
+    }
+
+    /* =====================================================
+       MODAL: POSTER
+    ===================================================== */
+    function openPosterGallery(startIdx = 0) {
+      activePosterIdx = startIdx;
+      renderPosterThumbs();
+      updatePosterLightbox();
+      openModal('poster-modal');
+    }
+    function stepPoster(delta) {
+      activePosterIdx = (activePosterIdx + delta + POSTER_GALLERY.length) % POSTER_GALLERY.length;
+      updatePosterLightbox();
+      renderPosterThumbs();
+    }
+    function updatePosterLightbox() {
+      const p = POSTER_GALLERY[activePosterIdx];
+      document.getElementById('poster-counter').textContent =
+        `${String(activePosterIdx + 1).padStart(2, '0')} / ${String(POSTER_GALLERY.length).padStart(2, '0')}`;
+      document.getElementById('poster-title').textContent = p.title;
+      document.getElementById('poster-fallback-path').textContent = p.src;
+
+      const img = document.getElementById('poster-active-img');
+      const fb = document.getElementById('poster-active-fallback');
+      img.classList.add('hidden');
+      fb.classList.add('hidden');
+      img.onload = () => { img.classList.remove('hidden'); fb.classList.add('hidden'); };
+      img.onerror = () => { img.classList.add('hidden'); fb.classList.remove('hidden'); };
+      img.src = p.src;
+      img.alt = p.title;
+    }
+    function renderPosterThumbs() {
+      const wrap = document.getElementById('poster-thumbs');
+      wrap.innerHTML = POSTER_GALLERY.map((p, i) => `
+        <button onclick="openPosterGallery(${i})" class="rounded-xl overflow-hidden border ${i === activePosterIdx ? 'border-sky-300 ring-2 ring-sky-400' : 'border-white/15 opacity-70 hover:opacity-100'} bg-[#030C24] aspect-[3/4] relative flex items-center justify-center transition cursor-pointer">
+          <img src="${p.src}" alt="${esc(p.title)}" onload="this.nextElementSibling.classList.add('hidden'); this.classList.remove('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" class="hidden w-full h-full object-cover" />
+          <span class="font-mono text-[10px] text-sky-300 px-1 text-center">0${i + 1}</span>
+        </button>`).join('');
+    }
+
+    /* =====================================================
+       KONTAK, HELPER MODAL, FOTO, TOAST
+    ===================================================== */
+    function openContactPanel() { openModal('contact-modal'); }
+
+    const MODAL_IDS = ['tkj-modal', 'pdf-modal', 'video-modal', 'poster-modal', 'contact-modal'];
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      lucide.createIcons();
+      if (window.__lenis) window.__lenis.stop();
+      if (window.Motion && Motion.animate && el.firstElementChild) {
+        Motion.animate(el, { opacity: [0, 1] }, { duration: 0.25 });
+        Motion.animate(el.firstElementChild, { opacity: [0, 1], y: [28, 0], scale: [0.95, 1] }, { duration: 0.45, ease: [0.22, 1, 0.36, 1] });
+      }
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      const anyOpen = MODAL_IDS.some((m) => !document.getElementById(m).classList.contains('hidden'));
+      if (!anyOpen && window.__lenis) window.__lenis.start();
+    }
+
+    function handlePortraitUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById('portrait-img');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        document.getElementById('portrait-fallback').classList.add('hidden');
+        showToast('Foto profil diperbarui di pratinjau!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function copyText(text, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(message); }
+      catch (e) { showToast('Salin manual: ' + text); }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const posterOpen = !document.getElementById('poster-modal').classList.contains('hidden');
+      if (e.key === 'Escape') {
+        closeModal('tkj-modal');
+        closePdfModal();
+        closeVideoModal();
+        closeModal('poster-modal');
+        closeModal('contact-modal');
+      } else if (posterOpen && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        e.preventDefault();
+        stepPoster(e.key === 'ArrowRight' ? 1 : -1);
+      }
+    });
+
+    /* =====================================================
+       INIT
+    ===================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDocs();
+      renderPosters();
+      renderVideos();
+      document.querySelectorAll('[data-slider]').forEach(initSlider);
+      lucide.createIcons();
+      initEffects();
+
+      [
+        ['tkj-modal', () => closeModal('tkj-modal')],
+        ['pdf-modal', closePdfModal],
+        ['video-modal', closeVideoModal],
+        ['poster-modal', () => closeModal('poster-modal')],
+        ['contact-modal', () => closeModal('contact-modal')]
+      ].forEach(([id, fn]) => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) fn();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
