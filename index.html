@@ -126,6 +126,12 @@
       opacity: 0.92;
     }
 
+    .num-outline {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(147, 197, 253, 0.42);
+      font-feature-settings: 'tnum';
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -226,7 +232,7 @@
     <span id="toast-msg">Tersalin!</span>
   </div>
 
-  <div id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-10 pt-6 sm:pt-10 pb-14">
+  <div id="top" class="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-10 lg:px-16 pt-6 sm:pt-10 pb-14">
 
     <!-- HERO HEADER -->
     <header class="flex items-center justify-between gap-4">
@@ -256,13 +262,13 @@
         <div class="col-span-8 z-10 space-y-3 sm:space-y-4">
           <div class="relative inline-block">
             <span class="light-flare absolute top-3 left-2 sm:top-5 sm:left-3"></span>
-            <h1 class="font-serif text-[52px] sm:text-[84px] md:text-[96px] font-semibold leading-[0.94] tracking-tight hero-serif-title select-none">
+            <h1 class="font-serif text-[52px] sm:text-[84px] md:text-[96px] lg:text-[128px] font-semibold leading-[0.94] tracking-tight hero-serif-title select-none">
               Portfolio
             </h1>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span class="text-sm sm:text-xl font-semibold text-white tracking-tight">TKJ &amp; Creative</span>
+            <span class="text-sm sm:text-xl lg:text-2xl font-semibold text-white tracking-tight">TKJ &amp; Creative</span>
             <div class="inline-flex items-center rounded-md overflow-hidden shadow-[0_0_20px_rgba(29,111,242,0.5)] border border-sky-300/45">
               <span class="bg-[#1D6FF2] px-2.5 sm:px-3.5 py-1 text-xs sm:text-sm font-semibold text-white">Cantikania Finata</span>
               <span class="bg-white px-2 py-1 text-[#051436] flex items-center justify-center">
@@ -277,13 +283,13 @@
             <div class="h-[1px] flex-1 bg-white/20"></div>
           </div>
 
-          <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed max-w-lg pt-0.5">
+          <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed max-w-lg lg:max-w-2xl lg:text-base pt-0.5">
             Pelajar SMKN 1 Nglipar jurusan Teknik Komputer dan Jaringan yang belajar melalui praktik konfigurasi jaringan, administrasi server Linux, troubleshooting, serta eksplorasi visual.
           </p>
         </div>
 
         <div class="col-span-4 relative flex justify-end items-end">
-          <div class="relative w-36 sm:w-60 md:w-64 aspect-[3/4] flex items-end justify-center">
+          <div class="relative w-36 sm:w-60 md:w-64 lg:w-80 xl:w-[24rem] aspect-[3/4] flex items-end justify-center">
             <div class="pointer-events-none absolute inset-4 rounded-full bg-blue-500/25 blur-2xl"></div>
 
             <div id="portrait-fallback" class="profile-blend-mask w-full h-full bg-gradient-to-b from-blue-400/20 via-blue-900/40 to-transparent flex flex-col items-center justify-center text-center pb-6">
@@ -315,13 +321,107 @@
     </section>
 
     <!-- =========================================================
+         TENTANG — tipografi & posisi teks, tanpa kartu
+         Font: Plus Jakarta Sans (judul) + JetBrains Mono (label), sama seperti slider
+    ========================================================== -->
+    <section id="sec-about" class="mt-16 sm:mt-24 lg:mt-28">
+      <div class="grid grid-cols-12 gap-y-7 sm:gap-x-8 lg:gap-x-12">
+        <h2 class="about-r col-span-12 lg:col-span-8 font-serif text-[40px] sm:text-6xl lg:text-7xl xl:text-[84px] font-semibold leading-[1.03] tracking-tight text-white">
+          Belajar bagaimana<br />sistem <em class="italic font-medium text-sky-300">bekerja.</em>
+        </h2>
+
+        <div class="about-r col-span-12 lg:col-span-4 lg:text-right font-mono text-[11px] sm:text-xs text-sky-200/80 leading-relaxed lg:pt-4">
+          <p>SMKN 1 Nglipar · TKJ</p>
+          <p>Gunungkidul, Yogyakarta</p>
+          <p class="mt-2 text-white">TOEIC <span class="text-sky-300 font-semibold">550</span> · 2026</p>
+        </div>
+
+        <div class="about-r col-span-12 lg:col-start-5 lg:col-span-8 space-y-4 text-sm sm:text-[15px] lg:text-base text-slate-200/90 leading-relaxed max-w-2xl">
+          <p>
+            Saya merupakan siswi SMKN 1 Nglipar, Gunungkidul, Yogyakarta, jurusan Teknik Komputer dan Jaringan (TKJ). Saya lahir di Nglipar, Gunungkidul, dan mulai menempuh pendidikan kejuruan pada tahun 2023.
+          </p>
+          <p>
+            Saya senang menelusuri penyebab sebuah masalah, mengeksplor konfigurasi, dan mengembangkan kemampuan secara mandiri. Di luar bidang teknis, saya juga berminat pada desain foto dan video. Bekerja sendiri nyaman, bekerja dalam tim pun sama nyamannya.
+          </p>
+        </div>
+      </div>
+
+      <!-- Perjalanan belajar -->
+      <div class="mt-16 sm:mt-24">
+        <div class="about-r flex items-center gap-3 mb-8 sm:mb-10">
+          <div class="h-[1px] w-8 sm:w-14 bg-white/40"></div>
+          <span class="font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-sky-300">Perjalanan belajar</span>
+        </div>
+
+        <div class="border-l border-sky-300/20 pl-5 sm:pl-8 space-y-10 sm:space-y-12">
+          <div class="about-r flex items-start gap-4 sm:gap-6">
+            <span class="num-outline text-7xl sm:text-8xl lg:text-9xl leading-none font-bold tracking-tight select-none">10</span>
+            <div class="pt-2 sm:pt-4 max-w-sm lg:max-w-md">
+              <h3 class="font-bold text-base sm:text-xl text-white leading-snug">Dasar Jaringan</h3>
+              <p class="font-mono text-[10px] text-sky-300/80 mt-0.5">2023 — 2024</p>
+              <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed mt-2">Dasar jaringan komputer, topologi, dan komunikasi antarperangkat. Berlanjut ke praktik pengkabelan, sistem bilangan biner, dan subnetting.</p>
+            </div>
+          </div>
+
+          <div class="about-r flex items-start gap-4 sm:gap-6 sm:ml-[22%] lg:ml-[28%]">
+            <span class="num-outline text-7xl sm:text-8xl lg:text-9xl leading-none font-bold tracking-tight select-none">11</span>
+            <div class="pt-2 sm:pt-4 max-w-sm lg:max-w-md">
+              <h3 class="font-bold text-base sm:text-xl text-white leading-snug">Server &amp; MikroTik</h3>
+              <p class="font-mono text-[10px] text-sky-300/80 mt-0.5">2024 — 2025</p>
+              <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed mt-2">Mendalami administrasi server dan konfigurasi MikroTik melalui Winbox, serta dasar keamanan jaringan seperti WPA2 dan firewall.</p>
+            </div>
+          </div>
+
+          <div class="about-r flex items-start gap-4 sm:gap-6 lg:ml-[56%]">
+            <span class="num-outline text-7xl sm:text-8xl lg:text-9xl leading-none font-bold tracking-tight select-none">12</span>
+            <div class="pt-2 sm:pt-4 max-w-sm lg:max-w-md">
+              <h3 class="font-bold text-base sm:text-xl text-white leading-snug">Penguatan &amp; UKK</h3>
+              <p class="font-mono text-[10px] text-sky-300/80 mt-0.5">2025 — sekarang</p>
+              <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed mt-2">Memperkuat teori dan praktik untuk Uji Kompetensi Keahlian: MikroTik, administrasi server, keamanan jaringan, topologi, dan subnetting. Rangkaian TKA, UKK, dan USBK sudah dilalui.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Praktik TKJ (kiri) + Desain visual (kanan) -->
+      <div class="mt-16 sm:mt-24 grid grid-cols-12 gap-y-14 lg:gap-x-16">
+        <div class="about-r col-span-12 lg:col-span-7">
+          <p class="font-mono text-[11px] tracking-[0.25em] uppercase text-sky-300 mb-4">Praktik TKJ</p>
+          <p class="text-lg sm:text-2xl font-semibold leading-[1.6] text-white/95 tracking-tight">
+            Crimping kabel Cat6 <span class="text-sky-400">·</span> MikroTik via Winbox <span class="text-sky-400">·</span> blokir kata &amp; situs <span class="text-sky-400">·</span> Debian 9 di VirtualBox <span class="text-sky-400">·</span> server DNS, SSH &amp; web <span class="text-sky-400">·</span> file sharing FTP <span class="text-sky-400">·</span> dan website portofolio statis ini, lewat GitHub.
+          </p>
+        </div>
+
+        <div class="about-r col-span-12 lg:col-start-9 lg:col-span-4">
+          <p class="font-mono text-[11px] tracking-[0.25em] uppercase text-sky-300 mb-4">Desain visual</p>
+          <p class="text-sm sm:text-[15px] text-slate-200/90 leading-relaxed">
+            Di luar jaringan, saya berlatih membuat <span class="text-white font-semibold">poster</span> dan mengedit <span class="text-white font-semibold">video motion</span> dengan Alight Motion, mengeksplor komposisi, tipografi, dan permainan warna.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold">
+            <button onclick="scrollToSection('sec-poster')" class="text-sky-300 hover:text-white inline-flex items-center gap-1.5 cursor-pointer">Lihat poster <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i></button>
+            <button onclick="scrollToSection('sec-video')" class="text-sky-300 hover:text-white inline-flex items-center gap-1.5 cursor-pointer">Tonton video <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PKL: rata kanan -->
+      <div class="about-r mt-16 sm:mt-24 text-right">
+        <p class="text-xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-snug ml-auto max-w-xl lg:max-w-3xl">
+          Berikutnya, PKL di <span class="text-sky-300">RSUD Wonosari</span> bersama dua teman sekolah.
+        </p>
+        <p class="mt-2 text-[11px] sm:text-xs text-sky-200/75 ml-auto max-w-xl lg:max-w-3xl">Langkah awal menerapkan ilmu sekolah di lingkungan kerja profesional.</p>
+        <div class="mt-4 ml-auto h-[1px] w-24 sm:w-40 bg-gradient-to-l from-sky-400 to-transparent"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
          SLIDER 1 — DOKUMEN (khusus PDF jobsheet / dokumentasi)
     ========================================================== -->
     <section id="sec-docs" class="mt-12 sm:mt-16 space-y-4">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="h-[1px] w-8 sm:w-14 bg-white/40"></div>
-          <h2 class="text-lg sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
+          <h2 class="font-serif text-2xl sm:text-4xl font-semibold tracking-tight text-white flex items-center gap-2.5">
             <span>Dokumen Praktik</span>
             <span class="h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_12px_#ffffff]"></span>
           </h2>
@@ -349,7 +449,7 @@
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="h-[1px] w-8 sm:w-14 bg-white/40"></div>
-          <h2 class="text-lg sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
+          <h2 class="font-serif text-2xl sm:text-4xl font-semibold tracking-tight text-white flex items-center gap-2.5">
             <span>Poster</span>
             <span class="h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_12px_#ffffff]"></span>
           </h2>
@@ -377,7 +477,7 @@
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="h-[1px] w-8 sm:w-14 bg-white/40"></div>
-          <h2 class="text-lg sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
+          <h2 class="font-serif text-2xl sm:text-4xl font-semibold tracking-tight text-white flex items-center gap-2.5">
             <span>Video Motion</span>
             <span class="h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_12px_#ffffff]"></span>
           </h2>
@@ -404,7 +504,7 @@
     <section id="skills-arsip" class="mt-12 sm:mt-16 space-y-5">
       <div class="flex items-center justify-end gap-3">
         <span class="h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_12px_#ffffff]"></span>
-        <h2 class="text-lg sm:text-2xl font-bold tracking-tight text-white">Skills &amp; Arsip</h2>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold tracking-tight text-white">Skills &amp; Arsip</h2>
         <div class="h-[1px] w-10 sm:w-20 bg-white/40"></div>
       </div>
 
@@ -415,6 +515,12 @@
           <button onclick="openTkjModal(1)" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">Debian 9 Server</button>
           <button onclick="openTkjModal(1)" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">VirtualBox VM</button>
           <button onclick="openTkjModal(0)" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">Topologi LAN</button>
+          <button onclick="scrollToSection('sec-about')" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">Crimping UTP Cat6</button>
+          <button onclick="openTkjModal(0)" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">Firewall &amp; WPA2</button>
+          <button onclick="openTkjModal(0)" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">Blokir Web MikroTik</button>
+          <button onclick="openTkjModal(3)" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">DNS · SSH · Web Server</button>
+          <button onclick="scrollToSection('sec-poster')" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">Desain Poster</button>
+          <button onclick="scrollToSection('sec-video')" class="pill-item oval-tag-pill shrink-0 rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-slate-100 cursor-pointer">Video Editing · Alight Motion</button>
         </div>
 
         <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-0.5 sm:flex-wrap sm:justify-center">
@@ -433,9 +539,9 @@
   </div>
 
   <footer class="relative z-10 mt-4">
-    <div class="max-w-6xl mx-auto px-4 sm:px-10 pb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-sky-200/70">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-10 lg:px-16 pb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-sky-200/70">
       <span>© 2026 Cantikania Finata · SMKN 1 Nglipar (TKJ)</span>
-      <span>Terbuka untuk PKL, kolaborasi belajar &amp; peluang pemula IT</span>
+      <span>Akan PKL di RSUD Wonosari · terbuka untuk kolaborasi belajar &amp; peluang pemula IT</span>
     </div>
     <div class="checkerboard-strip" aria-hidden="true"></div>
   </footer>
@@ -818,9 +924,10 @@
 
         const wide = cards[0].classList.contains('card-wide');
         const ratio = wide ? 11 / 16 : 4.1 / 3;
-        let cw = wide ? Math.min(W * 0.56, 460) : Math.min(W * 0.30, 300);
+        let cw = wide ? Math.min(W * 0.52, 620) : Math.min(W * 0.27, 360);
         if (W < 640) cw = wide ? W * 0.72 : W * 0.5;
-        track.style.height = Math.round(cw * ratio + 60) + 'px';
+        const ch = Math.round(cw * ratio);
+        track.style.height = (ch + 60) + 'px';
         const step = cw;
 
         cards.forEach((c, i) => {
@@ -832,19 +939,22 @@
           const opacity = ad <= 1 ? 1 : 0;
 
           c.style.width = cw + 'px';
+          c.style.height = ch + 'px';
+          c.style.marginLeft = (-cw / 2) + 'px';
+          c.style.marginTop = (-ch / 2) + 'px';
           c.style.zIndex = 10 - ad;
           c.style.pointerEvents = ad <= 1 ? 'auto' : 'none';
           c.classList.toggle('is-active', d === 0);
 
           if (hasG) {
             if (firstRun || dur === 0) {
-              gsap.set(c, { xPercent: -50, yPercent: -50, transformPerspective: 900, x, scale, opacity, rotationX: 0, rotationY: 0 });
+              gsap.set(c, { xPercent: 0, yPercent: 0, y: 0, transformPerspective: 900, x, scale, opacity, rotationX: 0, rotationY: 0 });
             } else {
               gsap.to(c, { x, scale, opacity, rotationX: 0, rotationY: 0, duration: dur || 0.75, ease: 'power3.out', overwrite: 'auto' });
             }
           } else {
             c.style.transition = 'transform .6s ease, opacity .6s ease, filter .6s ease';
-            c.style.transform = `translate(-50%, -50%) translateX(${x}px) scale(${scale})`;
+            c.style.transform = `translateX(${x}px) scale(${scale})`;
             c.style.opacity = opacity;
           }
         });
@@ -970,6 +1080,13 @@
               gsap.from(shell, { y: 60, opacity: 0, scale: 0.96, duration: 0.9, ease: 'power3.out', clearProps: clear, scrollTrigger: st });
               gsap.from(sec.querySelectorAll('.slider-card'), { y: 50, duration: 0.9, stagger: 0.1, delay: 0.15, ease: 'power3.out', scrollTrigger: st });
             }
+          });
+          // Reveal teks bagian Tentang (satu per satu saat di-scroll)
+          gsap.utils.toArray('#sec-about .about-r').forEach((el) => {
+            gsap.from(el, {
+              y: 34, opacity: 0, duration: 0.9, ease: 'power3.out', clearProps: clear,
+              scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+            });
           });
           gsap.from('#skills-arsip .pill-item', {
             y: 22, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'power3.out', clearProps: clear,
