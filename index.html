@@ -145,22 +145,40 @@
       left: 50%;
       top: 50%;
       margin: 0;
-      overflow: hidden;
       border-radius: 20px;
       cursor: pointer;
+      will-change: transform, opacity;
+    }
+    .card-inner {
+      position: absolute; inset: 0;
+      overflow: hidden;
+      border-radius: 20px;
       background: linear-gradient(180deg, rgba(11, 58, 130, 0.65) 0%, rgba(3, 12, 34, 0.92) 100%);
       border: 1px solid rgba(125, 185, 255, 0.28);
       box-shadow: 0 14px 30px rgba(2, 6, 23, 0.6);
-      transition: filter 0.6s ease, border-color 0.3s ease, box-shadow 0.4s ease;
-      will-change: transform, opacity;
+      transition: border-color 0.3s ease;
     }
-    .slider-card:not(.is-active) { filter: brightness(0.7) saturate(0.9); }
-    .slider-card.is-active {
-      border-color: #ffffff;
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.9), 0 0 42px 8px rgba(98, 180, 255, 0.55), 0 24px 50px rgba(2, 8, 23, 0.7);
+    /* Glow kartu tengah: elemen terpisah, hanya opacity yang dianimasikan (ringan) */
+    .card-glow {
+      position: absolute; inset: 0;
+      border-radius: 20px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      box-shadow: 0 0 0 1.5px #ffffff, 0 0 42px 8px rgba(98, 180, 255, 0.55), 0 24px 50px rgba(2, 8, 23, 0.7);
     }
-    .slider-card.is-match { border-color: rgba(147, 197, 253, 0.95); }
-    .slider-card.is-dim { filter: brightness(0.35) !important; }
+    .slider-card.is-active .card-glow { opacity: 1; }
+    /* Peredup kartu samping: lapisan gelap, bukan filter */
+    .card-shade {
+      position: absolute; inset: 0; z-index: 20;
+      pointer-events: none;
+      background: #020817;
+      opacity: 0.4;
+      transition: opacity 0.5s ease;
+    }
+    .slider-card.is-active .card-shade { opacity: 0; }
+    .slider-card.is-match .card-inner { border-color: rgba(147, 197, 253, 0.95); }
+    .slider-card.is-dim .card-shade { opacity: 0.72; }
 
     .card-portrait { aspect-ratio: 3 / 4.1; }   /* dokumen & poster: kartu tegak */
     .card-wide     { aspect-ratio: 16 / 11; }   /* video: kartu lebar */
@@ -280,9 +298,6 @@
               onerror="this.classList.add('hidden'); document.getElementById('portrait-fallback').classList.remove('hidden');"
               class="hidden profile-blend-mask w-full h-full object-cover object-top select-none" />
 
-              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-              <input type="file" accept="image/*" onchange="handlePortraitUpload(event)" class="hidden" />
-            </label>
           </div>
         </div>
       </div>
@@ -548,12 +563,12 @@
         </button>
       </div>
 
-      <div class="relative flex items-center justify-between gap-2 sm:gap-4 bg-[#030C24]/90 border border-white/10 rounded-2xl p-3 min-h-[260px]">
+      <div class="relative flex items-center justify-between gap-2 sm:gap-4 bg-[#030C24]/90 border border-white/10 rounded-2xl p-3 h-[56vh]">
         <button onclick="stepPoster(-1)" aria-label="Poster sebelumnya" class="w-9 h-9 rounded-full bg-[#1D6FF2] hover:bg-sky-400 text-white flex items-center justify-center shrink-0 cursor-pointer">
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
         </button>
-        <div class="flex-1 flex items-center justify-center overflow-hidden">
-          <img id="poster-active-img" src="" alt="" class="max-h-[48vh] w-auto object-contain rounded-xl" />
+        <div class="flex-1 h-full flex items-center justify-center overflow-hidden">
+          <img id="poster-active-img" src="" alt="" style="opacity:0" class="max-h-full max-w-full w-auto object-contain rounded-xl" />
           <div id="poster-active-fallback" class="hidden text-center py-10">
             <i data-lucide="image" class="w-9 h-9 text-sky-400/70 mx-auto mb-2"></i>
             <p id="poster-fallback-path" class="font-mono text-xs text-sky-300"></p>
@@ -684,16 +699,17 @@
     ===================================================== */
     function esc(s) { return String(s).replace(/"/g, '&quot;'); }
 
-    // Gambar latar kartu dengan fallback ikon jika file belum ada
+    // Gambar latar kartu. Tanpa loading="lazy" & tanpa display:none (itu yang membuat gambar tidak pernah termuat);
+    // gambar di-fade masuk lewat opacity setelah selesai dimuat.
     function cardBackdrop(image, icon, alt, pos) {
       const img = image ? `
-        <img src="${esc(image)}" alt="${esc(alt)}" loading="lazy"
-          onload="this.previousElementSibling.classList.add('hidden'); this.classList.remove('hidden');"
-          onerror="this.classList.add('hidden'); this.previousElementSibling.classList.remove('hidden');"
-          class="hidden absolute inset-0 w-full h-full object-cover ${pos || 'object-center'} group-hover:scale-105 transition duration-500" />` : '';
+        <img src="${esc(image)}" alt="${esc(alt)}" decoding="async" style="opacity:0"
+          onload="this.previousElementSibling.style.opacity=0; this.style.opacity=1;"
+          onerror="this.style.opacity=0; this.previousElementSibling.style.opacity=1;"
+          class="absolute inset-0 w-full h-full object-cover ${pos || 'object-center'} transition-opacity duration-500" />` : '';
       return `
-        <div class="absolute inset-0 bg-gradient-to-b from-blue-600/25 via-[#061D4A] to-[#020817] flex flex-col items-center justify-center p-3 text-center">
-          <div class="w-12 h-12 rounded-2xl bg-blue-500/20 border border-sky-300/30 flex items-center justify-center text-sky-300 mb-2 group-hover:scale-110 transition">
+        <div class="absolute inset-0 bg-gradient-to-b from-blue-600/25 via-[#061D4A] to-[#020817] flex flex-col items-center justify-center p-3 text-center transition-opacity duration-500">
+          <div class="w-12 h-12 rounded-2xl bg-blue-500/20 border border-sky-300/30 flex items-center justify-center text-sky-300 mb-2">
             <i data-lucide="${icon}" class="w-6 h-6"></i>
           </div>
           <span class="font-mono text-[10px] text-sky-200/75 break-all px-1">${image ? esc(image) : ''}</span>
@@ -701,23 +717,39 @@
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#020817] via-[#041336]/45 to-transparent"></div>`;
     }
 
+    // Gambar yang sudah ada di cache bisa selesai sebelum handler terpasang: cek ulang
+    function fixCardImages() {
+      document.querySelectorAll('.slider-card img').forEach((im) => {
+        if (im.complete && im.naturalWidth > 0 && im.onload) im.onload.call(im);
+      });
+    }
+
     function cardTop(tag, iconName) {
       return `
         <div class="relative z-10 p-3 flex items-center justify-between gap-1">
           <span class="rounded-full bg-[#030C24]/85 border border-sky-300/30 px-2.5 py-0.5 text-[10px] font-mono text-sky-200">${tag}</span>
-          <span class="w-7 h-7 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center text-white group-hover:bg-[#1D6FF2] transition">
+          <span class="w-7 h-7 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center text-white group-hover:bg-[#1D6FF2] transition-colors">
             <i data-lucide="${iconName}" class="w-3.5 h-3.5"></i>
           </span>
         </div>`;
     }
 
+    function cardWrap(cls, attrs, inner) {
+      return `
+        <article class="slider-card ${cls} group" ${attrs}>
+          <div class="card-glow"></div>
+          <div class="card-inner flex flex-col justify-between">
+            ${inner}
+            <div class="card-shade"></div>
+          </div>
+        </article>`;
+    }
+
     function renderDocs() {
       const track = document.getElementById('track-docs');
-      track.innerHTML = DOC_ITEMS.map((d, i) => `
-        <article class="slider-card card-portrait group flex flex-col justify-between"
-          data-search="${esc(d.title + ' ' + d.caption + ' ' + d.sub + ' pdf dokumen jobsheet')}"
-          data-action="pdf" data-i="${i}">
-          ${cardBackdrop(d.image, d.icon, d.title)}
+      track.innerHTML = DOC_ITEMS.map((d, i) => cardWrap('card-portrait',
+        `data-search="${esc(d.title + ' ' + d.caption + ' ' + d.sub + ' pdf dokumen jobsheet')}" data-action="pdf" data-i="${i}"`,
+        `${cardBackdrop(d.image, d.icon, d.title)}
           ${cardTop(d.tag, 'arrow-up-right')}
           <div class="relative z-10 p-4 space-y-1.5">
             <p class="font-mono text-[10px] text-sky-300">${d.sub}</p>
@@ -727,62 +759,40 @@
               <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-white"><i data-lucide="file-text" class="w-3.5 h-3.5 text-sky-300"></i> Buka PDF</span>
               <button data-action="detail" data-i="${i}" class="text-[11px] text-sky-300 hover:text-white underline-offset-2 hover:underline cursor-pointer">Detail praktik</button>
             </div>
-          </div>
-        </article>`).join('');
+          </div>`)).join('');
       document.getElementById('count-docs').textContent = `${DOC_ITEMS.length} dokumen`;
     }
 
     function renderPosters() {
       const track = document.getElementById('track-poster');
-      track.innerHTML = POSTER_GALLERY.map((p, i) => `
-        <article class="slider-card card-portrait group flex flex-col justify-between"
-          data-search="${esc(p.title + ' ' + p.caption + ' poster visual design')}"
-          data-action="poster" data-i="${i}">
-          ${cardBackdrop(p.src, 'image', p.title, 'object-top')}
+      track.innerHTML = POSTER_GALLERY.map((p, i) => cardWrap('card-portrait',
+        `data-search="${esc(p.title + ' ' + p.caption + ' poster visual design')}" data-action="poster" data-i="${i}"`,
+        `${cardBackdrop(p.src, 'image', p.title, 'object-top')}
           ${cardTop('Poster 0' + (i + 1), 'maximize-2')}
           <div class="relative z-10 p-4 space-y-1">
             <h3 class="font-bold text-sm sm:text-base text-white leading-snug line-clamp-2">${p.title}</h3>
             <p class="text-[11px] sm:text-xs text-slate-300/85 line-clamp-2 leading-snug">${p.caption}</p>
-          </div>
-        </article>`).join('');
+          </div>`)).join('');
       document.getElementById('count-poster').textContent = `${POSTER_GALLERY.length} poster`;
     }
 
     function renderVideos() {
       const track = document.getElementById('track-video');
-      track.innerHTML = VIDEO_ITEMS.map((v, i) => {
-        if (v.kind === 'empty') {
-          return `
-            <article class="slider-card card-wide is-empty group flex flex-col items-center justify-center text-center p-4"
-              data-search="${esc(v.title + ' ' + v.caption)}">
-              <div class="w-12 h-12 rounded-full border border-dashed border-sky-300/50 flex items-center justify-center text-sky-300/70 mb-2">
-                <i data-lucide="plus" class="w-5 h-5"></i>
-              </div>
-              <h3 class="font-semibold text-sm text-slate-200">${v.title}</h3>
-              <p class="text-[11px] text-slate-400 mt-1">${v.caption}</p>
-            </article>`;
-        }
-        const icon = v.kind === 'video' ? 'play' : 'external-link';
-        return `
-          <article class="slider-card card-wide group flex flex-col justify-between"
-            data-search="${esc(v.title + ' ' + v.caption + ' ' + v.sub + ' video motion alight takkan terganti marcell')}"
-            data-action="video-${v.kind}" data-i="${i}">
-            ${cardBackdrop(v.image, 'clapperboard', v.title)}
-            ${cardTop(v.tag, 'arrow-up-right')}
-            <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <span class="w-14 h-14 rounded-full bg-white/90 text-[#051436] flex items-center justify-center shadow-[0_0_28px_rgba(255,255,255,0.5)] group-hover:scale-110 transition">
-                <i data-lucide="${icon}" class="w-6 h-6"></i>
-              </span>
-            </div>
-            <div class="relative z-10 p-4 space-y-1">
-              <p class="font-mono text-[10px] text-sky-300">${v.sub}</p>
-              <h3 class="font-bold text-sm sm:text-base text-white leading-snug line-clamp-1">${v.title}</h3>
-              <p class="text-[11px] sm:text-xs text-slate-300/85 line-clamp-1">${v.caption}</p>
-            </div>
-          </article>`;
-      }).join('');
-      const real = VIDEO_ITEMS.filter(v => v.kind !== 'empty').length;
-      document.getElementById('count-video').textContent = `${real} video`;
+      track.innerHTML = VIDEO_ITEMS.map((v, i) => cardWrap('card-wide',
+        `data-search="${esc(v.title + ' ' + v.caption + ' ' + v.sub + ' video motion alight takkan terganti marcell')}" data-action="video-${v.kind}" data-i="${i}"`,
+        `${cardBackdrop(v.image, 'clapperboard', v.title)}
+          ${cardTop(v.tag, 'arrow-up-right')}
+          <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <span class="w-14 h-14 rounded-full bg-white/90 text-[#051436] flex items-center justify-center shadow-[0_0_28px_rgba(255,255,255,0.5)]">
+              <i data-lucide="${v.kind === 'video' ? 'play' : 'external-link'}" class="w-6 h-6"></i>
+            </span>
+          </div>
+          <div class="relative z-10 p-4 space-y-1">
+            <p class="font-mono text-[10px] text-sky-300">${v.sub}</p>
+            <h3 class="font-bold text-sm sm:text-base text-white leading-snug line-clamp-1">${v.title}</h3>
+            <p class="text-[11px] sm:text-xs text-slate-300/85 line-clamp-1">${v.caption}</p>
+          </div>`)).join('');
+      document.getElementById('count-video').textContent = `${VIDEO_ITEMS.length} video`;
     }
 
     /* =====================================================
@@ -795,6 +805,7 @@
       const hasG = typeof gsap !== 'undefined';
       let active = 0;
       let firstRun = true;
+      let lastW = 0;
 
       function layout(dur) {
         const cards = Array.from(track.querySelectorAll('.slider-card'));
@@ -802,6 +813,8 @@
         if (!n) return;
         const W = track.clientWidth;
         if (!W) return;
+        if (dur === 0 && !firstRun && W === lastW) return;   // resize palsu: jangan potong animasi yang sedang jalan
+        lastW = W;
 
         const wide = cards[0].classList.contains('card-wide');
         const ratio = wide ? 11 / 16 : 4.1 / 3;
@@ -1128,40 +1141,93 @@
     /* =====================================================
        MODAL: POSTER
     ===================================================== */
+    let posterToken = 0;
+    let posterThumbsBuilt = false;
+
     function openPosterGallery(startIdx = 0) {
-      activePosterIdx = startIdx;
-      renderPosterThumbs();
-      updatePosterLightbox();
+      buildPosterThumbs();
+      showPoster(startIdx, 0, true);
       openModal('poster-modal');
     }
-    function stepPoster(delta) {
-      activePosterIdx = (activePosterIdx + delta + POSTER_GALLERY.length) % POSTER_GALLERY.length;
-      updatePosterLightbox();
-      renderPosterThumbs();
+    function goPoster(i) {
+      if (i === activePosterIdx) return;
+      showPoster(i, i > activePosterIdx ? 1 : -1, false);
     }
-    function updatePosterLightbox() {
-      const p = POSTER_GALLERY[activePosterIdx];
+    function stepPoster(delta) {
+      const n = POSTER_GALLERY.length;
+      showPoster((activePosterIdx + delta + n) % n, delta, false);
+    }
+
+    // Gambar lama tetap tampil sampai gambar baru selesai dimuat, lalu cross-fade + geser halus
+    function showPoster(idx, dir, instant) {
+      const token = ++posterToken;
+      activePosterIdx = idx;
+      const p = POSTER_GALLERY[idx];
+      const hasG = typeof gsap !== 'undefined';
+
       document.getElementById('poster-counter').textContent =
-        `${String(activePosterIdx + 1).padStart(2, '0')} / ${String(POSTER_GALLERY.length).padStart(2, '0')}`;
+        `${String(idx + 1).padStart(2, '0')} / ${String(POSTER_GALLERY.length).padStart(2, '0')}`;
       document.getElementById('poster-title').textContent = p.title;
       document.getElementById('poster-fallback-path').textContent = p.src;
+      updatePosterThumbs();
 
       const img = document.getElementById('poster-active-img');
       const fb = document.getElementById('poster-active-fallback');
-      img.classList.add('hidden');
-      fb.classList.add('hidden');
-      img.onload = () => { img.classList.remove('hidden'); fb.classList.add('hidden'); };
-      img.onerror = () => { img.classList.add('hidden'); fb.classList.remove('hidden'); };
-      img.src = p.src;
-      img.alt = p.title;
+      if (instant) { if (hasG) gsap.killTweensOf(img); img.style.opacity = 0; }
+
+      const loader = new Image();
+      loader.onload = () => {
+        if (token !== posterToken) return;
+        fb.classList.add('hidden');
+        const show = () => {
+          if (token !== posterToken) return;
+          img.src = p.src;
+          img.alt = p.title;
+          if (hasG) gsap.fromTo(img, { opacity: 0, x: dir * 36 }, { opacity: 1, x: 0, duration: instant ? 0 : 0.4, ease: 'power3.out' });
+          else img.style.opacity = 1;
+        };
+        if (hasG) gsap.killTweensOf(img);
+        if (hasG && !instant && img.getAttribute('src') && parseFloat(img.style.opacity) > 0) {
+          gsap.to(img, { opacity: 0, x: -dir * 36, duration: 0.18, ease: 'power2.in', onComplete: show });
+        } else {
+          show();
+        }
+      };
+      loader.onerror = () => {
+        if (token !== posterToken) return;
+        img.style.opacity = 0;
+        fb.classList.remove('hidden');
+      };
+      loader.src = p.src;
+
+      // pramuat poster di sebelahnya agar geser berikutnya langsung muncul
+      [idx + 1, idx - 1].forEach((j) => {
+        if (POSTER_GALLERY[j]) new Image().src = POSTER_GALLERY[j].src;
+      });
     }
-    function renderPosterThumbs() {
-      const wrap = document.getElementById('poster-thumbs');
-      wrap.innerHTML = POSTER_GALLERY.map((p, i) => `
-        <button onclick="openPosterGallery(${i})" class="rounded-xl overflow-hidden border ${i === activePosterIdx ? 'border-sky-300 ring-2 ring-sky-400' : 'border-white/15 opacity-70 hover:opacity-100'} bg-[#030C24] aspect-[3/4] relative flex items-center justify-center transition cursor-pointer">
-          <img src="${p.src}" alt="${esc(p.title)}" onload="this.nextElementSibling.classList.add('hidden'); this.classList.remove('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" class="hidden w-full h-full object-cover" />
+
+    // Thumbnail dibuat sekali saja; selanjutnya hanya class aktif yang diganti (tidak ikut berkedip)
+    function buildPosterThumbs() {
+      if (posterThumbsBuilt) return;
+      posterThumbsBuilt = true;
+      document.getElementById('poster-thumbs').innerHTML = POSTER_GALLERY.map((p, i) => `
+        <button onclick="goPoster(${i})" aria-label="${esc(p.title)}" class="poster-thumb rounded-xl overflow-hidden border border-white/15 opacity-70 hover:opacity-100 bg-[#030C24] aspect-[3/4] relative flex items-center justify-center transition cursor-pointer">
           <span class="font-mono text-[10px] text-sky-300 px-1 text-center">0${i + 1}</span>
+          <img src="${p.src}" alt="" decoding="async" style="opacity:0"
+            onload="this.style.opacity=1; this.previousElementSibling.style.opacity=0;"
+            onerror="this.style.display='none'"
+            class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300" />
         </button>`).join('');
+    }
+    function updatePosterThumbs() {
+      document.querySelectorAll('#poster-thumbs .poster-thumb').forEach((b, i) => {
+        const on = i === activePosterIdx;
+        b.classList.toggle('border-sky-300', on);
+        b.classList.toggle('ring-2', on);
+        b.classList.toggle('ring-sky-400', on);
+        b.classList.toggle('border-white/15', !on);
+        b.classList.toggle('opacity-70', !on);
+      });
     }
 
     /* =====================================================
@@ -1250,6 +1316,7 @@
       renderDocs();
       renderPosters();
       renderVideos();
+      fixCardImages();
       document.querySelectorAll('[data-slider]').forEach(initSlider);
       lucide.createIcons();
       initEffects();
